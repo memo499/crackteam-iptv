@@ -1,4 +1,4 @@
-# CRACKTEAM İPTV
+# CRACTEAM İPTV
 
 React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
 

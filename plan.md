@@ -1,7 +1,7 @@
-# CRACKTEAM İPTV — Uygulama Planı
+# CRACTEAM İPTV — Uygulama Planı
 
 ## Yaklaşım
-CRACKTEAM İPTV için React/TypeScript ön yüzü, Express/tRPC sunucusu ve Drizzle/MySQL veri katmanı kullanılacak. İlk teslim; kullanıcı paneli, IPTV ekleme akışları, paketler, çekiliş, DM ve admin görünümünü gerçek ürün hissi veren bir prototip olarak sunar. Kalıcı veriler için tablo ve tRPC prosedürleri sonraki adımda bağlanabilir; hassas admin bilgileri kaynak koda yazılmayacak.
+CRACTEAM İPTV için React/TypeScript ön yüzü, Express/tRPC sunucusu ve Drizzle/MySQL veri katmanı kullanılacak. İlk teslim; kullanıcı paneli, IPTV ekleme akışları, paketler, çekiliş, DM ve admin görünümünü gerçek ürün hissi veren bir prototip olarak sunar. Kalıcı veriler için tablo ve tRPC prosedürleri sonraki adımda bağlanabilir; hassas admin bilgileri kaynak koda yazılmayacak.
 
 ## Tasarım
 - Alternatifler: **Neon yayın merkezi** (0.07), **Koyu sinema salonu** (0.11), **Kobalt yönetim konsolu** (0.06).

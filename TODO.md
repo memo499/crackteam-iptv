@@ -3,7 +3,7 @@
 ## Tamamlanan teslimler
 
 ### Dashboard ve marka deneyimi
-- [x] CRACKTEAM İPTV adı, koyu neon menü, durum barı ve premium yayın merkezi hissi uygulandı.
+- [x] CRACTEAM İPTV adı, koyu neon menü, durum barı ve premium yayın merkezi hissi uygulandı.
 - [x] Türkçe/İngilizce dil düğmesi eklendi; ana navigasyon, başlıklar, planlar ve ekleme akışı dil değişimine tepki veriyor.
 
 ### IPTV ekleme ve listeleme

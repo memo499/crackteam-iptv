@@ -62,7 +62,7 @@ function approvalReceipt(request: any, transactionCode: string) {
   const plan = String(request.plan).toUpperCase();
   const username = String(request.accountUsername).toUpperCase();
   return [
-    `CRACKTEAM IPTV ${plan} SATIN ALIMI`,
+    `CRACTEAM IPTV ${plan} SATIN ALIMI`,
     "",
     "━━━━━━━━━━━━━━━━━━━━",
     `ADMİN ID  ${ADMIN_USER_ID}`,
@@ -74,14 +74,14 @@ function approvalReceipt(request: any, transactionCode: string) {
     `${plan} PAKET ALIMI ONAYLANDI`,
     "Hesabın başarıyla aktif edildi.",
     "",
-    "CRACKTEAM IPTV ailesine hoş geldin.",
+    "CRACTEAM IPTV ailesine hoş geldin.",
     "Güle güle kullan!",
   ].join("\n");
 }
 
 function helpMessage() {
   return [
-    "CRACKTEAM İPTV / CT BOT",
+    "CRACTEAM İPTV / CT BOT",
     "━━━━━━━━━━━━━━━━━━━━",
     "Hoş geldin. Paket, kayıt ve destek işlemlerini buradan yönetebilirsin.",
     "",
@@ -174,9 +174,9 @@ function isAdmin(message: any) {
 }
 
 function shopMessage(rows: any[], language: "tr" | "en") {
-  if (!rows.length) return language === "en" ? "CRACKTEAM SHOP\n━━━━━━━━━━━━━━━━━━━━\nThere are no products for sale right now." : "CRACKTEAM MAĞAZA\n━━━━━━━━━━━━━━━━━━━━\nŞu anda satışta ürün yok.";
+  if (!rows.length) return language === "en" ? "CRACTEAM SHOP\n━━━━━━━━━━━━━━━━━━━━\nThere are no products for sale right now." : "CRACTEAM MAĞAZA\n━━━━━━━━━━━━━━━━━━━━\nŞu anda satışta ürün yok.";
   return [
-    language === "en" ? "CRACKTEAM SHOP" : "CRACKTEAM MAĞAZA",
+    language === "en" ? "CRACTEAM SHOP" : "CRACTEAM MAĞAZA",
     "━━━━━━━━━━━━━━━━━━━━",
     ...rows.map((row) => language === "en" ? `#${row.id} ${row.name}\n${row.description}\nPrice: ${row.price}\nStock: ${row.stockCount}\nBuy: /buy ${row.id}` : `#${row.id} ${row.name}\n${row.description}\nFiyat: ${row.price}\nStok: ${row.stockCount}\nSatın almak için: /satınal ${row.id}`),
     "",
@@ -292,7 +292,7 @@ async function handleShopPurchase(connection: mysql.Connection, message: any, te
     await connection.execute("UPDATE shopStock SET status = 'sold', buyerTelegramUserId = ?, soldAt = NOW() WHERE id = ? AND status = 'available'", [userId, stockRows[0].id]);
     await connection.commit();
     const item = JSON.parse(stockRows[0].itemData);
-    const heading = language === "en" ? `CRACKTEAM SHOP\nOrder #${orderId} completed.\nProduct: ${products[0].name}` : `CRACKTEAM MAĞAZA\nSipariş #${orderId} tamamlandı.\nÜrün: ${products[0].name}`;
+    const heading = language === "en" ? `CRACTEAM SHOP\nOrder #${orderId} completed.\nProduct: ${products[0].name}` : `CRACTEAM MAĞAZA\nSipariş #${orderId} tamamlandı.\nÜrün: ${products[0].name}`;
     if (item.kind === "message") await copyShopMessage(userId, item);
     else if (item.kind === "file") await sendShopFile(userId, item, `${heading}\n\n${item.fileName}`);
     else await sendMessage(userId, `${heading}\n\n${language === "en" ? "USERNAME" : "AD"}  ${item.username}\n${language === "en" ? "PASSWORD" : "ŞİFRE"}  ${item.password}${item.link ? `\nLINK  ${item.link}` : ""}\n\n${language === "en" ? "Enjoy your purchase!" : "Güle güle kullan!"}`);
@@ -320,12 +320,12 @@ async function handleShopOrderDecision(connection: mysql.Connection, message: an
   await connection.execute("UPDATE shopStock SET status = 'sold', buyerTelegramUserId = ?, soldAt = NOW() WHERE id = ? AND status = 'available'", [order.buyerTelegramUserId, stockRows[0].id]);
   await connection.execute("UPDATE shopOrders SET status = 'approved', stockId = ?, approvedAt = NOW() WHERE id = ?", [stockRows[0].id, orderId]);
   if (item.kind === "message") {
-    await sendMessage(String(order.buyerTelegramUserId), `CRACKTEAM MAĞAZA\nSipariş #${orderId} onaylandı.\nÜrün: ${order.name}\n\nÜrün mesajı aşağıda gönderiliyor.`);
+    await sendMessage(String(order.buyerTelegramUserId), `CRACTEAM MAĞAZA\nSipariş #${orderId} onaylandı.\nÜrün: ${order.name}\n\nÜrün mesajı aşağıda gönderiliyor.`);
     await copyShopMessage(String(order.buyerTelegramUserId), item);
   } else if (item.kind === "file") {
-    await sendShopFile(String(order.buyerTelegramUserId), item, `CRACKTEAM MAĞAZA\nSipariş #${orderId} onaylandı.\nÜrün: ${order.name}\nDosya: ${item.fileName}\n\nGüle güle kullan!`);
+    await sendShopFile(String(order.buyerTelegramUserId), item, `CRACTEAM MAĞAZA\nSipariş #${orderId} onaylandı.\nÜrün: ${order.name}\nDosya: ${item.fileName}\n\nGüle güle kullan!`);
   } else {
-    await sendMessage(String(order.buyerTelegramUserId), `CRACKTEAM MAĞAZA\n━━━━━━━━━━━━━━━━━━━━\nSipariş #${orderId} onaylandı.\nÜrün: ${order.name}\n\nAD  ${item.username}\nŞİFRE  ${item.password}${item.link ? `\nLINK  ${item.link}` : ""}\n\nGüle güle kullan!`);
+    await sendMessage(String(order.buyerTelegramUserId), `CRACTEAM MAĞAZA\n━━━━━━━━━━━━━━━━━━━━\nSipariş #${orderId} onaylandı.\nÜrün: ${order.name}\n\nAD  ${item.username}\nŞİFRE  ${item.password}${item.link ? `\nLINK  ${item.link}` : ""}\n\nGüle güle kullan!`);
   }
   await sendMessage(String(message.chat?.id ?? ""), `#${orderId} onaylandı. Stoktan 1 adet düşüldü ve bilgiler kullanıcıya DM gönderildi.`);
   return { ok: true, approved: orderId, stockId: stockRows[0].id };
@@ -458,7 +458,7 @@ export default async function handler(req: any, res: any) {
     if (update.message && /^\/(start|kayit|register)\b/i.test(text.trim())) {
       const telegramUserId = String(message.from?.id ?? chatId);
       await connection.execute("INSERT INTO telegramUsers (telegramUserId, username, firstName, plan, trialExpiresAt) VALUES (?, ?, ?, 'ultra_trial', DATE_ADD(NOW(), INTERVAL 30 DAY)) ON DUPLICATE KEY UPDATE username = VALUES(username), firstName = VALUES(firstName), plan = 'ultra_trial', trialExpiresAt = DATE_ADD(NOW(), INTERVAL 30 DAY)", [telegramUserId, message.from?.username ? String(message.from.username) : null, message.from?.first_name ? String(message.from.first_name) : null]);
-      await sendMessage(chatId, "CRACKTEAM İPTV kaydın tamamlandı. 30 gün boyunca Ultra denemen aktif.");
+      await sendMessage(chatId, "CRACTEAM İPTV kaydın tamamlandı. 30 gün boyunca Ultra denemen aktif.");
       return res.json({ ok: true, registered: true, trialDays: 30 });
     }
     // Channel posts arrive as `channel_post`; ordinary group posts arrive as

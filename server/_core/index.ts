@@ -120,7 +120,7 @@ async function startServer() {
         username: post.from?.username ? String(post.from.username) : null,
         firstName: post.from?.first_name ? String(post.from.first_name) : null,
       } });
-      await sendTelegramMessage(post.chatId, "CRACKTEAM İPTV kaydın tamamlandı. 30 gün boyunca Ultra denemen aktif: çekilişler, Pro sekmeleri ve günlük ücretsiz IPTV alanı seni bekliyor.");
+      await sendTelegramMessage(post.chatId, "CRACTEAM İPTV kaydın tamamlandı. 30 gün boyunca Ultra denemen aktif: çekilişler, Pro sekmeleri ve günlük ücretsiz IPTV alanı seni bekliyor.");
       res.json({ ok: true, registered: true, trialDays: 30 });
       return;
     }
